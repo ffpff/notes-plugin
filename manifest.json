@@ -8,7 +8,9 @@
     "scripting",
     "storage",
     "downloads",
-    "sidePanel"
+    "sidePanel",
+    "clipboardRead",
+    "clipboardWrite"
   ],
   "host_permissions": ["<all_urls>"],
   "background": {

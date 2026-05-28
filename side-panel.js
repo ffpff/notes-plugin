@@ -19,6 +19,37 @@ easyMDE = new EasyMDE({
   placeholder: '开始记笔记...\n\n提示：点击「插入时间戳」可记录当前视频进度',
 });
 
+// 修复 Chrome 扩展 side panel 中 CodeMirror 复制粘贴失效的问题
+const cm = easyMDE.codemirror;
+const cmEl = cm.getWrapperElement();
+
+cmEl.addEventListener('keydown', (e) => {
+  const isMac = navigator.platform.toUpperCase().includes('MAC');
+  const mod = isMac ? e.metaKey : e.ctrlKey;
+  if (!mod) return;
+
+  if (e.key === 'c' || e.key === 'C') {
+    const selected = cm.getSelection();
+    if (selected) {
+      navigator.clipboard.writeText(selected).catch(() => {});
+      e.stopPropagation();
+    }
+  } else if (e.key === 'x' || e.key === 'X') {
+    const selected = cm.getSelection();
+    if (selected) {
+      navigator.clipboard.writeText(selected).catch(() => {});
+      cm.replaceSelection('');
+      e.stopPropagation();
+    }
+  } else if (e.key === 'v' || e.key === 'V') {
+    navigator.clipboard.readText().then((text) => {
+      if (text) cm.replaceSelection(text);
+    }).catch(() => {});
+    e.stopPropagation();
+    e.preventDefault();
+  }
+}, true); // capture 阶段，优先于 CodeMirror 自身处理
+
 // 获取视频信息
 function fetchVideoInfo() {
   chrome.runtime.sendMessage({ type: 'GET_VIDEO_INFO' }, (info) => {
