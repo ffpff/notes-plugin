@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 220px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      color: #333;
+    }
+    h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+    .subtitle { font-size: 11px; color: #888; margin-bottom: 14px; }
+    .btn-open {
+      display: block;
+      width: 100%;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 7px;
+      background: #4285f4;
+      color: #fff;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+    }
+    .btn-open:hover { background: #3367d6; }
+    .divider { border: none; border-top: 1px solid #eee; margin: 0 0 10px; }
+    .section-label { font-size: 11px; color: #888; margin-bottom: 8px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+    .mode-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .mode-row input { cursor: pointer; accent-color: #4285f4; }
+    .mode-row label { cursor: pointer; font-size: 13px; }
+    .mode-desc { font-size: 11px; color: #aaa; margin-left: 20px; margin-top: -4px; margin-bottom: 4px; }
+  </style>
+</head>
+<body>
+  <h3>Video Notes</h3>
+  <div class="subtitle">视频笔记助手</div>
+  <button class="btn-open" id="btnOpen">打开笔记</button>
+  <hr class="divider">
+  <div class="section-label">显示模式</div>
+  <div class="mode-row">
+    <input type="radio" name="mode" id="modeFloat" value="floating">
+    <label for="modeFloat">悬浮窗</label>
+  </div>
+  <div class="mode-desc">可拖拽的浮动面板</div>
+  <div class="mode-row">
+    <input type="radio" name="mode" id="modeSide" value="sidepanel">
+    <label for="modeSide">侧边栏</label>
+  </div>
+  <div class="mode-desc">固定在浏览器右侧</div>
+  <script src="popup.js"></script>
+</body>
+</html>
